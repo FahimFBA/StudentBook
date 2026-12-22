@@ -4,6 +4,23 @@ All notable changes to StudentBook are documented in this file.
 
 This project follows a Keep a Changelog-style format. Add a new `## [x.y.z] - YYYY-MM-DD` section at the top when preparing a release. The release workflow publishes a GitHub Release for the newest changelog version if one does not already exist.
 
+## [2.8.1] - 2026-12-22
+
+### Security
+
+- Updated `vite` to 8.4.5 in `client` and `client/VideoPortal`, fixing critical dev-server issues: remote code execution on a network-exposed dev server, cross-origin script execution through custom middleware, files outside `server.fs.allow` being served, and `launch-editor` command-injection/escaping bugs on Windows.
+- Updated `react-router` to 7.18.8 in `client` and `client/VideoPortal`, fixing prototype pollution in the vendored turbo-stream deserializer, XSS in meta refresh attributes, open redirect via tab characters, ReDoS in `matchPath`/`matchRoutes`, cross-scheme CSRF bypass in Origin validation, and SSR route-manifest DoS.
+- Updated `multer` to 2.5.0, `mysql2` to 3.27.0, `body-parser` to 2.4.0, `proxy-addr` to 2.0.8, `qs` to 6.17.2 and `semver` to 7.8.6 in `api`, fixing multipart upload DoS issues, SQL injection under `NO_BACKSLASH_ESCAPES` and a decompression-bomb DoS in mysql2, IP spoofing via IPv4-mapped IPv6 trust subnets (critical), and several ReDoS/DoS issues.
+- Updated `axios` to 1.22.0, `zod` to 4.6.7, `cross-spawn` to 7.1.2, `follow-redirects` to 1.16.3, `browserslist` to 4.30.0 and `semver` to 6.3.2/7.8.6 in `client`.
+- Updated `moment` to 2.31.0 in `api` and `client`, and `nanoid` to 3.3.20 and `source-map-js` to 1.3.0 in `client` and `client/VideoPortal`.
+- Added an `overrides` entry in `api/package.json` so `nodemon` uses `minimatch` 11 (patched for globparts amplification DoS and `escape()` mismatch), since no patched 10.x release exists.
+- Regenerated `api/package-lock.json`, `client/package-lock.json` and `client/VideoPortal/package-lock.json` to lock in the patched dependency tree.
+
+### Verified
+
+- `npm audit` reports 0 vulnerabilities in `api`, `client`, and `client/VideoPortal`.
+- `client` and `client/VideoPortal` production builds succeed.
+
 ## [2.8.0] - 2026-08-04
 
 ### Security

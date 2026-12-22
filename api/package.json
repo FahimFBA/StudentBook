@@ -22,5 +22,10 @@
   "author": "",
   "license": "ISC",
   "description": "",
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
+  }
 }
