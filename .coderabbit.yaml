@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit AI code review configuration.
+# Docs: https://docs.coderabbit.ai/reference/configuration
+language: "en-US"
+
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+  # Lock files, build output and binaries are skipped by default.
+  path_filters:
+    - "!**/dist/**"
+    - "!img/**"
+    - "!postman export/**"
+  path_instructions:
+    - path: "api/**"
+      instructions: |
+        Express 5 + MySQL2 API. Check that SQL queries use placeholders
+        (never string concatenation), that protected routes verify the JWT
+        cookie, that users can only change their own data, and that file
+        uploads are validated.
+    - path: "client/**"
+      instructions: |
+        React 19 + Vite app. Watch for XSS (dangerouslySetInnerHTML, unsanitized
+        URLs), missing error/loading states in React Query calls, and broken
+        dark mode or mobile layouts.
+    - path: "CHANGELOG.md"
+      instructions: |
+        The release workflow publishes a GitHub Release from the newest
+        `## [x.y.z] - YYYY-MM-DD` section. Check the heading format and that the
+        version is newer than the previous entry.
+
+chat:
+  auto_reply: true

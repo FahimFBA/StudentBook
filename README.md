@@ -27,7 +27,7 @@ StudentBook is an educational social platform for students, faculty, alumni, sta
 | API | Node.js, Express 5, MySQL2, Multer, JSON Web Token, bcrypt |
 | Database | MySQL |
 | Video portal | Main app DB-backed portal, plus standalone React 19/Vite prototype |
-| Tooling | Docker Compose, ESLint 10, npm lockfiles, GitHub Actions |
+| Tooling | Docker Compose, ESLint 10, npm lockfiles, GitHub Actions, CodeRabbit AI review |
 
 ## Repository Layout
 
@@ -220,6 +220,16 @@ These accounts are available when the sample database has been imported:
 | Student | `Mou` | `1212` |
 | Faculty | `Israt` | `1212` |
 | Staff | `Anisul` | `1212` |
+
+## Code Review
+
+Pull requests are reviewed automatically by [CodeRabbit](https://coderabbit.ai), an AI code reviewer that is free for open-source projects.
+
+- Every non-draft pull request into `main` gets a summary and line-by-line review comments.
+- Review settings live in [.coderabbit.yaml](.coderabbit.yaml), including API security checks and frontend guidelines.
+- Comment `@coderabbitai review` on a pull request to request a review again, or `@coderabbitai help` to list commands.
+
+CodeRabbit's suggestions are advisory. A maintainer still reviews and merges each pull request.
 
 ## Release Process
 
